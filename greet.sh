@@ -1,2 +1,8 @@
 #!/usr/bin/env bash
-echo "Hello, ${1:-world}"
+# Usage: greet.sh [--shout] [name]
+if [ "${1-}" = --shout ]; then
+  shift
+  echo "Hello, ${1:-world}" | tr '[:lower:]' '[:upper:]'
+else
+  echo "Hello, ${1:-world}"
+fi
